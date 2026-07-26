@@ -1,0 +1,52 @@
+.round-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.round-header__stock {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.round-header__code {
+  font-size: 12px;
+  color: var(--color-sub);
+}
+
+.round-header__name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.round-header__sector {
+  font-size: 13px;
+  color: var(--color-sub);
+  background: var(--color-surface);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.round-header__progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.round-header__count {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.round-header__score {
+  font-size: 13px;
+  color: var(--color-sub);
+}

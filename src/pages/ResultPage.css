@@ -1,0 +1,14 @@
+.result-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-page__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}

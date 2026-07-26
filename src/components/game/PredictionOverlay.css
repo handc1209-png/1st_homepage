@@ -1,0 +1,89 @@
+.prediction-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border);
+  backdrop-filter: blur(2px);
+}
+
+.prediction-overlay__zone {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: filter 0.15s ease;
+}
+
+.prediction-overlay__zone--up {
+  background: var(--color-up-bg);
+  color: var(--color-up);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.prediction-overlay__zone--down {
+  background: var(--color-down-bg);
+  color: var(--color-down);
+}
+
+.prediction-overlay__zone:hover {
+  filter: brightness(0.96);
+}
+
+.prediction-overlay__icon {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.prediction-overlay__label {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.85);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: var(--radius-btn);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.prediction-overlay__zone--up .prediction-overlay__label {
+  background: var(--color-up);
+}
+
+.prediction-overlay__zone--down .prediction-overlay__label {
+  background: var(--color-down);
+}
+
+.prediction-overlay__zone:hover .prediction-overlay__icon {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.prediction-overlay__zone:hover .prediction-overlay__label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.prediction-overlay__caption {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 4px 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+

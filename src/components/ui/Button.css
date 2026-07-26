@@ -1,0 +1,76 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-btn);
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:not(:disabled):hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--secondary:not(:disabled):hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-sub);
+  padding: 8px 12px;
+}
+
+.btn--ghost:not(:disabled):hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.btn--up {
+  background: var(--color-up);
+  border-color: var(--color-up);
+  color: #fff;
+}
+
+.btn--up:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+
+.btn--down {
+  background: var(--color-down);
+  border-color: var(--color-down);
+  color: #fff;
+}
+
+.btn--down:not(:disabled):hover {
+  filter: brightness(0.92);
+}

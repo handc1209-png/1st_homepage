@@ -1,0 +1,22 @@
+:root {
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-text: #1F2937;
+  --color-sub: #6B7280;
+  --color-bg: #FFFFFF;
+  --color-surface: #F9FAFB;
+  --color-border: #E5E7EB;
+
+  /* 국내 증시 관례: 빨강=상승/매수, 파랑=하락/매도 */
+  --color-up: #EF4444;
+  --color-up-bg: #FEF2F2;
+  --color-down: #2563EB;
+  --color-down-bg: #EFF6FF;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+
+  --font-family: 'Inter', sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(31, 41, 55, 0.06), 0 1px 3px rgba(31, 41, 55, 0.08);
+}
