@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import type { RoundResult } from '../../types/game';
 import { Card } from '../ui/Card';
-import { IconCheck, IconX } from '../ui/icons';
+import { IconCheck, IconChevronDown, IconX } from '../ui/icons';
 import './ResultSummary.css';
 
 interface Grade {
@@ -22,6 +23,7 @@ interface ResultSummaryProps {
 }
 
 export function ResultSummary({ results }: ResultSummaryProps) {
+  const [isListOpen, setIsListOpen] = useState(false);
   const correctCount = results.filter((r) => r.isCorrect).length;
   const totalCount = results.length;
   const successRate = totalCount === 0 ? 0 : Math.round((correctCount / totalCount) * 100);
@@ -48,23 +50,37 @@ export function ResultSummary({ results }: ResultSummaryProps) {
         </Card>
       </div>
 
-      <div className="result-summary__list">
-        {results.map((r) => (
-          <div key={r.roundIndex} className="result-summary__row">
-            <span className="result-summary__row-index">{r.roundIndex + 1}</span>
-            <span className="result-summary__row-stock">{r.stockName}</span>
-            <span className="result-summary__row-change">
-              {r.changePercent >= 0 ? '+' : ''}
-              {r.changePercent.toFixed(1)}%
-            </span>
-            {r.isCorrect ? (
-              <IconCheck className="result-summary__row-icon result-summary__row-icon--correct" />
-            ) : (
-              <IconX className="result-summary__row-icon result-summary__row-icon--wrong" />
-            )}
-          </div>
-        ))}
-      </div>
+      <button
+        type="button"
+        className="result-summary__list-toggle"
+        onClick={() => setIsListOpen((prev) => !prev)}
+        aria-expanded={isListOpen}
+      >
+        라운드별 결과 보기 ({totalCount}개)
+        <IconChevronDown
+          className={`result-summary__list-toggle-icon${isListOpen ? ' result-summary__list-toggle-icon--open' : ''}`}
+        />
+      </button>
+
+      {isListOpen && (
+        <div className="result-summary__list">
+          {results.map((r) => (
+            <div key={r.roundIndex} className="result-summary__row">
+              <span className="result-summary__row-index">{r.roundIndex + 1}</span>
+              <span className="result-summary__row-stock">{r.stockName}</span>
+              <span className="result-summary__row-change">
+                {r.changePercent >= 0 ? '+' : ''}
+                {r.changePercent.toFixed(1)}%
+              </span>
+              {r.isCorrect ? (
+                <IconCheck className="result-summary__row-icon result-summary__row-icon--correct" />
+              ) : (
+                <IconX className="result-summary__row-icon result-summary__row-icon--wrong" />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

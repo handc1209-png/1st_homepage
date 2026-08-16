@@ -54,6 +54,32 @@
   color: var(--color-primary);
 }
 
+.result-summary__list-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.result-summary__list-toggle-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.result-summary__list-toggle-icon--open {
+  transform: rotate(180deg);
+}
+
 .result-summary__list {
   display: flex;
   flex-direction: column;
