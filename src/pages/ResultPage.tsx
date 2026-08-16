@@ -20,7 +20,8 @@ export function ResultPage() {
 
   if (phase !== 'finished') return null;
 
-  const challengeUrl = `${window.location.origin}/?seed=${seed}`;
+  const correctCount = results.filter((r) => r.isCorrect).length;
+  const challengeUrl = `${window.location.origin}/?seed=${seed}&score=${correctCount}&total=${results.length}`;
 
   const handleRestart = () => {
     startGame();

@@ -9,6 +9,8 @@ export function StartPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const challengeSeed = searchParams.get('seed');
+  const challengeScore = searchParams.get('score');
+  const challengeTotal = searchParams.get('total');
 
   const handleStart = () => {
     startGame(challengeSeed ?? undefined);
@@ -26,7 +28,11 @@ export function StartPage() {
           뉴스를 참고해 10번의 기회 안에 최고의 적중률에 도전하세요.
         </p>
         {challengeSeed && (
-          <p className="start-page__challenge">🔥 친구가 보낸 도전장이에요! 같은 문제로 실력을 겨뤄보세요.</p>
+          <p className="start-page__challenge">
+            {challengeScore && challengeTotal
+              ? `🔥 친구가 보낸 도전장이에요! 상대는 ${challengeScore}/${challengeTotal}을 맞췄어요. 같은 문제로 실력을 겨뤄보세요.`
+              : '🔥 친구가 보낸 도전장이에요! 같은 문제로 실력을 겨뤄보세요.'}
+          </p>
         )}
         <Button variant="primary" onClick={handleStart}>
           {challengeSeed ? '도전 시작하기' : '게임 시작하기'}
