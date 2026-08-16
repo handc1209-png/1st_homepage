@@ -72,5 +72,5 @@ export function ResultSummary({ results }: ResultSummaryProps) {
 export function getResultShareText(results: RoundResult[]): string {
   const correctCount = results.filter((r) => r.isCorrect).length;
   const grade = getGrade(correctCount);
-  return `주식 맞추기 게임 결과: ${correctCount}/${results.length} 적중 (${grade.title} ${grade.emoji})`;
+  return `주식 맞추기 게임 결과: ${correctCount}/${results.length} 적중 (${grade.title} ${grade.emoji})\n똑같은 문제로 너도 도전해볼래?`;
 }

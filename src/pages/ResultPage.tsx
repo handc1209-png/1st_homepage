@@ -9,6 +9,7 @@ import './ResultPage.css';
 export function ResultPage() {
   const phase = useGameStore((s) => s.phase);
   const results = useGameStore((s) => s.results);
+  const seed = useGameStore((s) => s.seed);
   const startGame = useGameStore((s) => s.startGame);
   const resetGame = useGameStore((s) => s.resetGame);
   const navigate = useNavigate();
@@ -18,6 +19,8 @@ export function ResultPage() {
   }, [phase, navigate]);
 
   if (phase !== 'finished') return null;
+
+  const challengeUrl = `${window.location.origin}/?seed=${seed}`;
 
   const handleRestart = () => {
     startGame();
@@ -32,7 +35,11 @@ export function ResultPage() {
   return (
     <div className="result-page">
       <ResultSummary results={results} />
-      <ShareButtons targetId="result-summary-capture" shareText={getResultShareText(results)} />
+      <ShareButtons
+        targetId="result-summary-capture"
+        shareText={getResultShareText(results)}
+        challengeUrl={challengeUrl}
+      />
       <div className="result-page__actions">
         <Button variant="secondary" onClick={handleHome}>
           처음으로

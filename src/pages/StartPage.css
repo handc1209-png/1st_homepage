@@ -36,6 +36,15 @@
   line-height: 1.6;
 }
 
+.start-page__challenge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-up);
+  background: var(--color-up-bg);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
 .start-page__rules {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

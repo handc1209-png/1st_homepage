@@ -1,4 +1,5 @@
 import type { Candle } from '../types/game';
+import type { Rng } from './rng';
 
 function addBusinessDays(date: Date, days: number): Date {
   const result = new Date(date);
@@ -11,8 +12,8 @@ function addBusinessDays(date: Date, days: number): Date {
   return result;
 }
 
-function randomInRange(min: number, max: number): number {
-  return min + Math.random() * (max - min);
+function randomInRange(rng: Rng, min: number, max: number): number {
+  return min + rng() * (max - min);
 }
 
 /** startDate 다음 영업일부터 count개의 일봉을 랜덤워크로 생성 */
@@ -20,7 +21,8 @@ export function generateCandleSeries(
   startDate: Date,
   startPrice: number,
   count: number,
-  volatility = 0.02,
+  volatility: number,
+  rng: Rng,
 ): Candle[] {
   const candles: Candle[] = [];
   let prevClose = startPrice;
@@ -28,11 +30,11 @@ export function generateCandleSeries(
 
   for (let i = 0; i < count; i++) {
     cursor = addBusinessDays(cursor, 1);
-    const open = prevClose * (1 + randomInRange(-0.004, 0.004));
-    const change = randomInRange(-volatility, volatility);
+    const open = prevClose * (1 + randomInRange(rng, -0.004, 0.004));
+    const change = randomInRange(rng, -volatility, volatility);
     const close = Math.max(open * (1 + change), 1);
-    const high = Math.max(open, close) * (1 + randomInRange(0, volatility / 2));
-    const low = Math.min(open, close) * (1 - randomInRange(0, volatility / 2));
+    const high = Math.max(open, close) * (1 + randomInRange(rng, 0, volatility / 2));
+    const low = Math.min(open, close) * (1 - randomInRange(rng, 0, volatility / 2));
 
     candles.push({
       date: cursor.toISOString().slice(0, 10),
@@ -48,12 +50,12 @@ export function generateCandleSeries(
 }
 
 /** 최근 1~8년 사이의 임의 시점을 반환 (플레이어에게는 노출되지 않는 숨겨진 라운드 시작일) */
-export function randomPastDate(yearsBack = 8): Date {
+export function randomPastDate(rng: Rng, yearsBack = 8): Date {
   const now = new Date();
   const past = new Date(now);
-  past.setFullYear(now.getFullYear() - (1 + Math.floor(Math.random() * yearsBack)));
-  past.setMonth(Math.floor(Math.random() * 12));
-  past.setDate(1 + Math.floor(Math.random() * 25));
+  past.setFullYear(now.getFullYear() - (1 + Math.floor(rng() * yearsBack)));
+  past.setMonth(Math.floor(rng() * 12));
+  past.setDate(1 + Math.floor(rng() * 25));
   return past;
 }
 

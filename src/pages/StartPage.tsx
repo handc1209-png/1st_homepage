@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useGameStore } from '../store/gameStore';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -7,9 +7,11 @@ import './StartPage.css';
 export function StartPage() {
   const startGame = useGameStore((s) => s.startGame);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const challengeSeed = searchParams.get('seed');
 
   const handleStart = () => {
-    startGame();
+    startGame(challengeSeed ?? undefined);
     navigate('/game');
   };
 
@@ -19,11 +21,15 @@ export function StartPage() {
         <span className="start-page__badge">TIME TRAVEL TRADER</span>
         <h1 className="start-page__title">주식 맞추기 게임</h1>
         <p className="start-page__desc">
-          알 수 없는 시점의 두 달치 주식 차트를 보고, 다음 한 주가 오를지 내릴지 맞혀보세요.
+          두 달치 주식 차트를 보고, 다음 한 주가 오를지 내릴지 맞혀보세요.
+          <br />
           뉴스를 참고해 10번의 기회 안에 최고의 적중률에 도전하세요.
         </p>
+        {challengeSeed && (
+          <p className="start-page__challenge">🔥 친구가 보낸 도전장이에요! 같은 문제로 실력을 겨뤄보세요.</p>
+        )}
         <Button variant="primary" onClick={handleStart}>
-          게임 시작하기
+          {challengeSeed ? '도전 시작하기' : '게임 시작하기'}
         </Button>
       </div>
 

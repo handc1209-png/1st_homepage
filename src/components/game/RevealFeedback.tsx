@@ -5,7 +5,7 @@ import { IconCheck, IconX } from '../ui/icons';
 import './RevealFeedback.css';
 
 const CORRECT_REACTIONS = ['🎉', '🥳', '💰', '🚀', '😎'];
-const WRONG_REACTIONS = ['😭', '💸', '🫠', '📉', '🙈'];
+const WRONG_REACTIONS = ['😭', '💸', '😩', '📉', '🙈'];
 
 interface RevealFeedbackProps {
   result: RoundResult;

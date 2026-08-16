@@ -6,9 +6,10 @@ import './ShareButtons.css';
 interface ShareButtonsProps {
   targetId: string;
   shareText: string;
+  challengeUrl: string;
 }
 
-export function ShareButtons({ targetId, shareText }: ShareButtonsProps) {
+export function ShareButtons({ targetId, shareText, challengeUrl }: ShareButtonsProps) {
   const [status, setStatus] = useState<string | null>(null);
 
   const handleSaveImage = async () => {
@@ -33,18 +34,28 @@ export function ShareButtons({ targetId, shareText }: ShareButtonsProps) {
   const handleShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: '주식 맞추기 게임 결과', text: shareText });
+        await navigator.share({ title: '주식 맞추기 게임 결과', text: shareText, url: challengeUrl });
       } catch {
         // 사용자가 공유를 취소한 경우 무시
       }
       return;
     }
     try {
-      await navigator.clipboard.writeText(shareText);
-      setStatus('결과가 클립보드에 복사됐어요');
+      await navigator.clipboard.writeText(`${shareText}\n${challengeUrl}`);
+      setStatus('결과와 도전 링크가 클립보드에 복사됐어요');
       setTimeout(() => setStatus(null), 2000);
     } catch {
       setStatus('공유를 지원하지 않는 환경이에요');
+    }
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(challengeUrl);
+      setStatus('도전 링크가 복사됐어요');
+      setTimeout(() => setStatus(null), 2000);
+    } catch {
+      setStatus('링크 복사를 지원하지 않는 환경이에요');
     }
   };
 
@@ -52,6 +63,9 @@ export function ShareButtons({ targetId, shareText }: ShareButtonsProps) {
     <div className="share-buttons">
       <Button variant="secondary" icon={<IconDownload />} onClick={handleSaveImage}>
         이미지 저장
+      </Button>
+      <Button variant="secondary" onClick={handleCopyLink}>
+        도전 링크 복사
       </Button>
       <Button variant="primary" icon={<IconShare />} onClick={handleShare}>
         공유하기

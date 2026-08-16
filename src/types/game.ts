@@ -51,6 +51,8 @@ export interface GameState {
   currentRoundIndex: number;
   rounds: RoundData[];
   results: RoundResult[];
+  /** 이번 판을 만든 시드. 같은 시드로 시작하면 동일한 문제를 재현할 수 있다 */
+  seed: string;
 }
 
 export interface GameSummary {

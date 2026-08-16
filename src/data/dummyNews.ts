@@ -1,3 +1,5 @@
+import type { Rng } from '../lib/rng';
+
 export interface NewsTemplate {
   headline: string;
   body: string;
@@ -55,7 +57,7 @@ export const NEWS_TEMPLATES: NewsTemplate[] = [
   },
 ];
 
-export function pickRandomNewsTemplates(count: number): NewsTemplate[] {
-  const shuffled = [...NEWS_TEMPLATES].sort(() => Math.random() - 0.5);
+export function pickRandomNewsTemplates(count: number, rng: Rng): NewsTemplate[] {
+  const shuffled = [...NEWS_TEMPLATES].sort(() => rng() - 0.5);
   return shuffled.slice(0, count);
 }

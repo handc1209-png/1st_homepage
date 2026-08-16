@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 import type { GamePhase, GameState, PredictionDirection, RoundData, RoundResult } from '../types/game';
 import { buildGameRounds } from '../data/dummyStocks';
+import { generateSeed } from '../lib/rng';
 
 export const TOTAL_ROUNDS = 10;
 
 interface GameStore extends GameState {
-  startGame: () => void;
+  /** seed를 넘기면 그 시드로 동일한 문제를 재현하고, 없으면 새 시드로 랜덤 게임을 시작한다 */
+  startGame: (seed?: string) => void;
   submitPrediction: (direction: PredictionDirection) => void;
   nextRound: () => void;
   resetGame: () => void;
@@ -33,13 +35,16 @@ export const useGameStore = create<GameStore>((set, get) => ({
   currentRoundIndex: 0,
   rounds: [],
   results: [],
+  seed: '',
 
-  startGame: () => {
+  startGame: (seed) => {
+    const gameSeed = seed ?? generateSeed();
     set({
       phase: 'playing',
       currentRoundIndex: 0,
-      rounds: buildGameRounds(TOTAL_ROUNDS),
+      rounds: buildGameRounds(TOTAL_ROUNDS, gameSeed),
       results: [],
+      seed: gameSeed,
     });
   },
 
@@ -63,6 +68,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   resetGame: () => {
-    set({ phase: 'idle', currentRoundIndex: 0, rounds: [], results: [] });
+    set({ phase: 'idle', currentRoundIndex: 0, rounds: [], results: [], seed: '' });
   },
 }));
