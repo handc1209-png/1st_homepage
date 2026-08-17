@@ -1,0 +1,33 @@
+.site-header {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__brand {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.site-header__nav {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.site-header__nav a {
+  color: var(--color-sub);
+  text-decoration: none;
+}
+
+.site-header__nav a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}

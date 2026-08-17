@@ -53,6 +53,9 @@ export interface GameState {
   results: RoundResult[];
   /** 이번 판을 만든 시드. 같은 시드로 시작하면 동일한 문제를 재현할 수 있다 */
   seed: string;
+  /** 도전 링크로 시작한 경우, 도전장을 보낸 상대방의 점수 */
+  opponentScore: number | null;
+  opponentTotal: number | null;
 }
 
 export interface GameSummary {

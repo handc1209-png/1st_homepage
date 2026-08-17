@@ -15,6 +15,9 @@ const HISTORY_W = 600;
 const FUTURE_W = VIEW_W - HISTORY_W;
 const PADDING_Y = 20;
 
+/** 예측 영역(FUTURE_W)이 차트 너비에서 차지하는 비율. 결과 팝업이 이 영역을 가리지 않도록 GamePage에서 사용 */
+export const FUTURE_WIDTH_PERCENT = (FUTURE_W / VIEW_W) * 100;
+
 export function CandleChart({ round, revealed, onPredict }: CandleChartProps) {
   const { historyCandles, futureCandles } = round;
 

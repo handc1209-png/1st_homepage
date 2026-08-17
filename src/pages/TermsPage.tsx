@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../lib/usePageMeta';
 import './LegalPage.css';
 
 export function TermsPage() {
+  usePageMeta('이용약관 - 주식 맞추기 게임', '주식 맞추기 게임 이용 시 적용되는 약관 및 면책 조항 안내입니다.');
+
   return (
     <div className="legal-page">
       <h1>이용약관</h1>
-      <p className="legal-page__updated">최종 수정일: 배포 시 날짜를 입력해주세요.</p>
+      <p className="legal-page__updated">최종 수정일: 2026년 8월 17일</p>
 
       <section>
         <h2>1. 서비스의 목적</h2>
@@ -37,10 +40,6 @@ export function TermsPage() {
         <h2>5. 준거법</h2>
         <p>본 약관은 대한민국 법령에 따라 해석됩니다.</p>
       </section>
-
-      <p className="legal-page__disclaimer">
-        ※ 위 내용은 일반적인 템플릿이며, 실제 배포 전 서비스 형태에 맞게 검토·수정이 필요합니다.
-      </p>
 
       <p className="legal-page__back">
         <Link to="/">← 게임으로 돌아가기</Link>

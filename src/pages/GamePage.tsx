@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import type { CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TOTAL_ROUNDS, useGameStore } from '../store/gameStore';
 import { RoundHeader } from '../components/game/RoundHeader';
-import { CandleChart } from '../components/game/CandleChart';
+import { CandleChart, FUTURE_WIDTH_PERCENT } from '../components/game/CandleChart';
 import { NewsPanel } from '../components/game/NewsPanel';
 import { RevealFeedback } from '../components/game/RevealFeedback';
 import './GamePage.css';
@@ -38,16 +39,20 @@ export function GamePage() {
         stock={round.stock}
         correctCount={correctCount}
       />
-      <CandleChart round={round} revealed={isRevealing} onPredict={submitPrediction} />
-      {isRevealing && latestResult ? (
-        <RevealFeedback
-          result={latestResult}
-          isLastRound={currentRoundIndex === TOTAL_ROUNDS - 1}
-          onNext={nextRound}
-        />
-      ) : (
-        <NewsPanel news={round.news} />
-      )}
+      <div
+        className="game-page__chart-area"
+        style={{ '--future-pane-width': `${FUTURE_WIDTH_PERCENT}%` } as CSSProperties}
+      >
+        <CandleChart round={round} revealed={isRevealing} onPredict={submitPrediction} />
+        {isRevealing && latestResult && (
+          <RevealFeedback
+            result={latestResult}
+            isLastRound={currentRoundIndex === TOTAL_ROUNDS - 1}
+            onNext={nextRound}
+          />
+        )}
+      </div>
+      {!isRevealing && <NewsPanel news={round.news} />}
     </div>
   );
 }

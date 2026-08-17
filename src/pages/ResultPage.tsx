@@ -10,6 +10,8 @@ export function ResultPage() {
   const phase = useGameStore((s) => s.phase);
   const results = useGameStore((s) => s.results);
   const seed = useGameStore((s) => s.seed);
+  const opponentScore = useGameStore((s) => s.opponentScore);
+  const opponentTotal = useGameStore((s) => s.opponentTotal);
   const startGame = useGameStore((s) => s.startGame);
   const resetGame = useGameStore((s) => s.resetGame);
   const navigate = useNavigate();
@@ -35,12 +37,8 @@ export function ResultPage() {
 
   return (
     <div className="result-page">
-      <ResultSummary results={results} />
-      <ShareButtons
-        targetId="result-summary-capture"
-        shareText={getResultShareText(results)}
-        challengeUrl={challengeUrl}
-      />
+      <ResultSummary results={results} opponentScore={opponentScore} opponentTotal={opponentTotal} />
+      <ShareButtons shareText={getResultShareText(results)} challengeUrl={challengeUrl} />
       <div className="result-page__actions">
         <Button variant="secondary" onClick={handleHome}>
           처음으로

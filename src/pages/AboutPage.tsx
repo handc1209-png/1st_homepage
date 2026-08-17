@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../lib/usePageMeta';
 import './LegalPage.css';
 
 export function AboutPage() {
+  usePageMeta(
+    '소개 - 주식 맞추기 게임',
+    '주식 맞추기 게임이 무엇인지, 어떻게 즐기는지, 사용되는 데이터는 무엇인지 소개합니다.',
+  );
+
   return (
     <div className="legal-page">
       <h1>주식 맞추기 게임 소개</h1>

@@ -6,6 +6,7 @@ export function Footer() {
     <footer className="footer">
       <nav className="footer__links">
         <Link to="/about">소개</Link>
+        <Link to="/contact">문의하기</Link>
         <Link to="/privacy">개인정보처리방침</Link>
         <Link to="/terms">이용약관</Link>
       </nav>

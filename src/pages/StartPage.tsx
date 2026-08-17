@@ -13,7 +13,9 @@ export function StartPage() {
   const challengeTotal = searchParams.get('total');
 
   const handleStart = () => {
-    startGame(challengeSeed ?? undefined);
+    const opponent =
+      challengeScore && challengeTotal ? { score: Number(challengeScore), total: Number(challengeTotal) } : undefined;
+    startGame(challengeSeed ?? undefined, opponent);
     navigate('/game');
   };
 

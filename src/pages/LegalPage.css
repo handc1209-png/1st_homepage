@@ -47,14 +47,6 @@
   margin-top: -12px;
 }
 
-.legal-page__disclaimer {
-  font-size: 12px;
-  padding: 12px 16px;
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
-}
-
 .legal-page__back {
   margin-top: 8px;
 }

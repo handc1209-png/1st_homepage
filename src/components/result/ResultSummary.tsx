@@ -18,19 +18,30 @@ function getGrade(correctCount: number): Grade {
   return { emoji: '😭', title: '존버는 무슨...', message: '이번 생은 트레이더가 아닌가봐요.' };
 }
 
-interface ResultSummaryProps {
-  results: RoundResult[];
+function getCompareLabel(mine: number, theirs: number): string {
+  if (mine > theirs) return '승리 🎉';
+  if (mine < theirs) return '패배 😢';
+  return '무승부';
 }
 
-export function ResultSummary({ results }: ResultSummaryProps) {
+interface ResultSummaryProps {
+  results: RoundResult[];
+  opponentScore?: number | null;
+  opponentTotal?: number | null;
+}
+
+export function ResultSummary({ results, opponentScore, opponentTotal }: ResultSummaryProps) {
   const [isListOpen, setIsListOpen] = useState(false);
   const correctCount = results.filter((r) => r.isCorrect).length;
   const totalCount = results.length;
   const successRate = totalCount === 0 ? 0 : Math.round((correctCount / totalCount) * 100);
   const grade = getGrade(correctCount);
 
+  const hasOpponent = opponentScore != null && opponentTotal != null;
+  const opponentCompare = hasOpponent ? getCompareLabel(correctCount, opponentScore) : null;
+
   return (
-    <div className="result-summary" id="result-summary-capture">
+    <div className="result-summary">
       <div className="result-summary__grade">
         <div className="result-summary__emoji">{grade.emoji}</div>
         <h2 className="result-summary__title">{grade.title}</h2>
@@ -49,6 +60,13 @@ export function ResultSummary({ results }: ResultSummaryProps) {
           </span>
         </Card>
       </div>
+
+      {hasOpponent && (
+        <p className="result-summary__opponent">
+          상대방 결과 {opponentScore} / {opponentTotal}
+          {opponentCompare ? ` · ${opponentCompare}` : ''}
+        </p>
+      )}
 
       <button
         type="button"

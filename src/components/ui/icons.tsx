@@ -52,16 +52,6 @@ export function IconShare(props: IconProps) {
   );
 }
 
-export function IconDownload(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M12 3v12" />
-      <path d="M7 10l5 5 5-5" />
-      <path d="M5 21h14" />
-    </svg>
-  );
-}
-
 export function IconCheck(props: IconProps) {
   return (
     <svg {...base} {...props}>

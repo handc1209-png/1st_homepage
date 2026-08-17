@@ -5,9 +5,15 @@ import { generateSeed } from '../lib/rng';
 
 export const TOTAL_ROUNDS = 10;
 
+interface ChallengeOpponent {
+  score: number;
+  total: number;
+}
+
 interface GameStore extends GameState {
-  /** seed를 넘기면 그 시드로 동일한 문제를 재현하고, 없으면 새 시드로 랜덤 게임을 시작한다 */
-  startGame: (seed?: string) => void;
+  /** seed를 넘기면 그 시드로 동일한 문제를 재현하고, 없으면 새 시드로 랜덤 게임을 시작한다.
+   * opponent는 도전 링크로 시작할 때 상대방 점수를 결과 화면에 표시하기 위해 저장한다. */
+  startGame: (seed?: string, opponent?: ChallengeOpponent) => void;
   submitPrediction: (direction: PredictionDirection) => void;
   nextRound: () => void;
   resetGame: () => void;
@@ -36,8 +42,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   rounds: [],
   results: [],
   seed: '',
+  opponentScore: null,
+  opponentTotal: null,
 
-  startGame: (seed) => {
+  startGame: (seed, opponent) => {
     const gameSeed = seed ?? generateSeed();
     set({
       phase: 'playing',
@@ -45,6 +53,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       rounds: buildGameRounds(TOTAL_ROUNDS, gameSeed),
       results: [],
       seed: gameSeed,
+      opponentScore: opponent?.score ?? null,
+      opponentTotal: opponent?.total ?? null,
     });
   },
 
@@ -68,6 +78,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   resetGame: () => {
-    set({ phase: 'idle', currentRoundIndex: 0, rounds: [], results: [], seed: '' });
+    set({
+      phase: 'idle',
+      currentRoundIndex: 0,
+      rounds: [],
+      results: [],
+      seed: '',
+      opponentScore: null,
+      opponentTotal: null,
+    });
   },
 }));

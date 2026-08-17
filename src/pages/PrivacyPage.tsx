@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../lib/usePageMeta';
 import './LegalPage.css';
 
 export function PrivacyPage() {
+  usePageMeta(
+    '개인정보처리방침 - 주식 맞추기 게임',
+    '주식 맞추기 게임의 개인정보 수집·이용, 쿠키 및 광고 서비스 이용에 대한 안내입니다.',
+  );
+
   return (
     <div className="legal-page">
       <h1>개인정보처리방침</h1>
-      <p className="legal-page__updated">최종 수정일: 배포 시 날짜를 입력해주세요.</p>
+      <p className="legal-page__updated">최종 수정일: 2026년 8월 17일</p>
 
       <section>
         <h2>1. 수집하는 정보</h2>
@@ -45,13 +51,14 @@ export function PrivacyPage() {
 
       <section>
         <h2>6. 문의</h2>
-        <p>개인정보 관련 문의사항은 (배포 시 연락처 이메일을 입력해주세요)로 연락해 주시기 바랍니다.</p>
+        <p>
+          개인정보 관련 문의사항은{' '}
+          <a href="https://8comma3.com/" target="_blank" rel="noreferrer">
+            https://8comma3.com/
+          </a>
+          으로 연락해 주시기 바랍니다.
+        </p>
       </section>
-
-      <p className="legal-page__disclaimer">
-        ※ 위 내용은 일반적인 템플릿이며, 실제 배포 전 서비스 형태와 관련 법령(개인정보보호법, 정보통신망법 등)에 맞게
-        검토·수정이 필요합니다.
-      </p>
 
       <p className="legal-page__back">
         <Link to="/">← 게임으로 돌아가기</Link>

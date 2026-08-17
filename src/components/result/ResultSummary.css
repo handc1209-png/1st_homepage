@@ -54,6 +54,13 @@
   color: var(--color-primary);
 }
 
+.result-summary__opponent {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-sub);
+  margin-top: -8px;
+}
+
 .result-summary__list-toggle {
   display: flex;
   align-items: center;
